@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>hello</p>
+    <a href="{% url 'mahsulot_qoshish' %}">Yangi mahsulot qoshish</a>
+
+    <h3>Mavjud Mahsulotlar</h3>
+    <hr>
+
+    {% if mahsulotlar %}
+        <ul>
+            {% for m in mahsulotlar %}
+                <li>
+                    <strong>{{ m.nomi }}</strong> - {{ m.turi }} | 
+                    Narxi: {{ m.narxi }} so'm | 
+                    Soni: {{ m.soni }} ta | 
+                    Chegirma: {{ m.chegirma_foizi }}% |
+                    Tavsif: {{ m.tavsifi|default:"-" }} 
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Hozircha mahsulot yo'q.</p>
+    {% endif %}
+</body>
+</html>
